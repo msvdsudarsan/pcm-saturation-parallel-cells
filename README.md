@@ -22,7 +22,7 @@ The paper models a row of four parallel-connected LG M50-class cells, each in a 
 4. **Space between jackets.** Air gaps of 0.2–1 mm leave the redistribution in place (mean shift 0.072–0.100). A conductive gap filler of 0.5–3 W m⁻¹ K⁻¹ lowers the mean shift step by step, from 0.0096 to 0.0008.
 5. **Two worked examples.** On a WMTC-derived 45 km/h two-wheeler reference duty, a jacket saturates only on an extended 40 °C working day with an intermediate top-up, and the shift is then about 0.03. A second example compares three placements of an aged cell under burst duty.
 
-How far the model can be trusted is stated at three levels. The electrical current sharing is compared with published measurements (Al-Amin et al. 2021 hold-out; Klein and Park 2017 transfer test, mean absolute error 0.061). The PCM jacket solver is verified against the exact one-phase Stefan solution (0.37–0.45 % in melt-front position). The coupled PCM–electrical model has not been validated experimentally, and the results at the 3.5–4.4C branch currents of the burst and WMTC duties are extrapolations of the identified model.
+What is checked against data and what is predicted is stated plainly in the paper (Table 2). The electrical current sharing is compared with published measurements (Al-Amin et al. 2021 hold-out; Klein and Park 2017 transfer test, mean absolute error 0.061). The PCM jacket solver is verified against the exact one-phase Stefan solution (0.37–0.45 % in melt-front position). The coupled PCM–electrical model has not been validated experimentally, and the results at the 3.5–4.4C branch currents of the burst and WMTC duties are extrapolations of the identified model.
 
 ## Requirements
 
@@ -57,11 +57,11 @@ Each script writes a `.json` (or `.npz`) result file of the same name; these res
 | Paper item | Result files | Script |
 |---|---|---|
 | Fig. 1 (schematic) | none | `make_figs.py` |
-| Fig. 2, Table 2 (evidence: Klein–Park transfer test, Stefan check) | `kp_transfer.json`, `verify.json` | `kp_transfer.py`, `verify.py` |
-| Fig. 3, Table 3 (base burst case, saturation order, controls) | `transition.json`, `transition_runs.npz` | `transition.py` |
+| Fig. 2, Tables 2 and 3 (evidence: Al-Amin hold-out, Klein–Park transfer test, Stefan check) | `ident_alamin.json`, `kp_transfer.json`, `verify.json` | `ident_alamin.py`, `kp_transfer.py`, `verify.py` |
+| Fig. 3, Table 4 (base burst case, saturation order, controls) | `transition.json`, `transition_runs.npz` | `transition.py` |
 | Fig. 4(a) (robustness variations) | `sweep.json` | `sweep.py` |
 | Fig. 4(b) (air gaps and gap filler) | `geometry.json`, `robustness.json` | `geometry.py`, `robustness.py` |
-| Fig. 5, Table 4 (Example 1, WMTC duty) | `wmtc/wmtc_part1_class02.json`, `ex1_wmtc.json`, `ex1_ctrl.json`, `ts_ex1.npz` | `ex1_wmtc.py`, `ex1_ctrl.py`, `ts_ex1.py` |
+| Fig. 5, Table 5 (Example 1, WMTC duty) | `wmtc/wmtc_part1_class02.json`, `ex1_wmtc.json`, `ex1_ctrl.json`, `ts_ex1.npz` | `ex1_wmtc.py`, `ex1_ctrl.py`, `ts_ex1.py` |
 | Fig. 6 (Example 2, aged-cell placement) | `ex2.json` | `ex2.py` |
 | Identified electrical parameters | `ident_alamin.json`, `ident_sets.json` | `ident_alamin.py`, `ident_sets.py` |
 | Tested range of the electrical model | `valid_range.json` | `valid_range.py` |
