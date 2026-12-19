@@ -22,7 +22,7 @@ The paper models a row of four parallel-connected LG M50-class cells, each in a 
 4. **Space between jackets.** Air gaps of 0.2–1 mm leave the redistribution in place (mean shift 0.072–0.100). A conductive gap filler of 0.5–3 W m⁻¹ K⁻¹ lowers the mean shift step by step, from 0.0096 to 0.0008.
 5. **Two worked examples.** On a WMTC-derived 45 km/h two-wheeler reference duty, a jacket saturates only on an extended 40 °C working day with an intermediate top-up, and the shift is then about 0.03. A second example compares three placements of an aged cell under burst duty.
 
-What is checked against data and what is predicted is stated plainly in the paper (Table 2). The electrical current sharing is compared with published measurements (Al-Amin et al. 2021 hold-out; Klein and Park 2017 transfer test, mean absolute error 0.061). The PCM jacket solver is verified against the exact one-phase Stefan solution (0.37–0.45 % in melt-front position). The coupled PCM–electrical model has not been validated experimentally, and the results at the 3.5–4.4C branch currents of the burst and WMTC duties are extrapolations of the identified model.
+What is checked against data and what is predicted is stated plainly in the paper (Table 2). The electrical current sharing is compared with published measurements (Al-Amin et al. 2021 hold-out; Klein and Park 2017 transfer test, mean absolute error 0.061). The PCM jacket solver is verified against the exact one-phase Stefan solution (0.37–0.45 % in melt-front position) and compared with the published copper foam–paraffin experiment of Deng, Zhang and Xia (2016), in which a mock-up cell is heated at known power: with one interface resistance fitted at 6.6 W, the 8.8 and 13.2 W measurements are predicted with a mean absolute error of 2.1 K. With that interface resistance the base case keeps the same saturation order. The coupled PCM–electrical model has not been validated experimentally, and the results at the 3.5–4.4C branch currents of the burst and WMTC duties are extrapolations of the identified model.
 
 ## Requirements
 
@@ -40,6 +40,8 @@ Python 3.10 or newer with NumPy, SciPy and Matplotlib (tested with Python 3.13, 
 | `ident_alamin.py`, `ident_sets.py` | Identification of the electrical parameters on Al-Amin et al. (2021) |
 | `kp_transfer.py` | Transfer test against Klein and Park (2017) |
 | `verify.py` | Stefan-problem check, cross-check, grid refinement and conservation checks with planted faults |
+| `deng_check.py` | Jacket solver against the copper foam–paraffin experiment of Deng et al. (2016) |
+| `interface_check.py` | Base burst case rerun with the interface resistance found in `deng_check.py` |
 | `transition.py` | Controlled comparison (latent off, equal current, coupled, latent-heat control) |
 | `sweep.py` | Parameter variations of the robustness study |
 | `geometry.py` | Intercell conductance and exposed fractions for a single row of jackets |
@@ -58,6 +60,7 @@ Each script writes a `.json` (or `.npz`) result file of the same name; these res
 |---|---|---|
 | Fig. 1 (schematic) | none | `make_figs.py` |
 | Fig. 2, Tables 2 and 3 (evidence: Al-Amin hold-out, Klein–Park transfer test, Stefan check) | `ident_alamin.json`, `kp_transfer.json`, `verify.json` | `ident_alamin.py`, `kp_transfer.py`, `verify.py` |
+| Section 3.3 (jacket against the Deng et al. experiment) | `deng_check.json`, `interface_check.json` | `deng_check.py`, `interface_check.py` |
 | Fig. 3, Table 4 (base burst case, saturation order, controls) | `transition.json`, `transition_runs.npz` | `transition.py` |
 | Fig. 4(a) (robustness variations) | `sweep.json` | `sweep.py` |
 | Fig. 4(b) (air gaps and gap filler) | `geometry.json`, `robustness.json` | `geometry.py`, `robustness.py` |
@@ -77,6 +80,8 @@ for p in 0 1 2 3; do python ex1_wmtc.py $p; done
 python ex1_ctrl.py
 python ts_ex1.py
 python ex2.py
+python deng_check.py
+for p in 0 1 2; do python interface_check.py $p; done; python interface_check.py summary
 python make_figs.py figures
 ```
 

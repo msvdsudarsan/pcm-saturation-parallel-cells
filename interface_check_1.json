@@ -1,0 +1,14 @@
+{
+ "gap_m": 0.000139885339152414,
+ "Rc_per_area_m2K_per_W": 0.005380205352015923,
+ "peakT": 49.69839477686128,
+ "Erel": -8.536519411112965e-15,
+ "nonconv": 0,
+ "t_sat": [
+  Infinity,
+  Infinity,
+  Infinity,
+  Infinity
+ ],
+ "maxmin": 1.809616736733349
+}
