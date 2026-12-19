@@ -35,10 +35,11 @@ p0 = pc.P(rc=rc, H=H, rho_cp_cell=2700 * 900.0, k_r=200.0, t=ri_h - rc, N=20, ep
 par = eps * 0.2 + (1 - eps) * 398.0
 ser = 1.0 / (eps / 0.2 + (1 - eps) / 398.0)
 p0 = replace(p0, A_blend=(2.2 - ser) / (par - ser))
-# latent heat scaled so that the paraffin mass equals the stated 25 g
+# paraffin density scaled so that the paraffin mass in the annulus equals the stated 25 g; this keeps both
+# the latent and the sensible heat of the paraffin consistent with that mass (latent heat stays 204.5 J/g)
 V_ann = np.pi * (ri_h**2 - rc**2) * H
 m_par = eps * 850.0 * V_ann
-p0 = replace(p0, L=204.5e3 * 25e-3 / m_par)
+p0 = replace(p0, rho_p=850.0 * 25e-3 / m_par)
 
 # housing: aluminium, lumped
 H_h = 0.070
@@ -103,7 +104,7 @@ def err(Rc):
     return np.sqrt(np.mean([(m - s) ** 2 for _, m, s in compare(6.6, Rc)["dT"]]))
 
 if __name__ == "__main__":
-    res = {"k_eff": pc.build(p0)["ke"], "paraffin_mass_geom_g": m_par * 1e3}
+    res = {"k_eff": pc.build(p0)["ke"], "paraffin_mass_geom_g": m_par * 1e3, "paraffin_mass_model_g": eps * p0.rho_p * V_ann * 1e3}
     res["no_interface_resistance"] = {str(Q): compare(Q, 0.0) for Q in TAB2}
     fit = minimize_scalar(err, bounds=(0.0, 5.0), method="bounded", options={"xatol": 1e-4})
     Rc = float(fit.x); res["Rc_fit_K_per_W"] = Rc; res["Rc_fit_rms_6.6W"] = float(fit.fun)

@@ -22,7 +22,7 @@ The paper models a row of four parallel-connected LG M50-class cells, each in a 
 4. **Space between jackets.** Air gaps of 0.2–1 mm leave the redistribution in place (mean shift 0.072–0.100). A conductive gap filler of 0.5–3 W m⁻¹ K⁻¹ lowers the mean shift step by step, from 0.0096 to 0.0008.
 5. **Two worked examples.** On a WMTC-derived 45 km/h two-wheeler reference duty, a jacket saturates only on an extended 40 °C working day with an intermediate top-up, and the shift is then about 0.03. A second example compares three placements of an aged cell under burst duty.
 
-What is checked against data and what is predicted is stated plainly in the paper (Table 2). The electrical current sharing is compared with published measurements (Al-Amin et al. 2021 hold-out; Klein and Park 2017 transfer test, mean absolute error 0.061). The PCM jacket solver is verified against the exact one-phase Stefan solution (0.37–0.45 % in melt-front position) and compared with the published copper foam–paraffin experiment of Deng, Zhang and Xia (2016), in which a mock-up cell is heated at known power: with one interface resistance fitted at 6.6 W, the 8.8 and 13.2 W measurements are predicted with a mean absolute error of 2.1 K. With that interface resistance the base case keeps the same saturation order. The coupled PCM–electrical model has not been validated experimentally, and the results at the 3.5–4.4C branch currents of the burst and WMTC duties are extrapolations of the identified model.
+What is checked against data and what is predicted is stated plainly in the paper (Table 2). The electrical current sharing is compared with published measurements (Al-Amin et al. 2021 hold-out; Klein and Park 2017 transfer test, mean absolute error 0.061). The PCM jacket solver is verified against the exact one-phase Stefan solution (0.37–0.45 % in melt-front position) and compared with the published copper foam–paraffin experiment of Deng, Zhang and Xia (2016), in which a mock-up cell is heated at known power: with one interface resistance fitted at 6.6 W, the 8.8 and 13.2 W measurements are predicted with a mean absolute error of 2.1 K. The 25 g paraffin charge of the experiment is used for both the latent and the sensible heat. When the same resistance per unit area is applied between each cell and its jacket, as a sensitivity assumption rather than a measured contact resistance, the base case keeps the same saturation order. The coupled PCM–electrical model has not been validated experimentally, and the results at the 3.5–4.4C branch currents of the burst and WMTC duties are extrapolations of the identified model.
 
 ## Requirements
 
@@ -49,7 +49,7 @@ Python 3.10 or newer with NumPy, SciPy and Matplotlib (tested with Python 3.13, 
 | `valid_range.py` | Where the runs sit relative to the tested range of the electrical model |
 | `ex1_wmtc.py`, `ex1_ctrl.py`, `ts_ex1.py` | Example 1: WMTC-derived e-scooter duty |
 | `ex2.py` | Example 2: placement of an aged cell |
-| `make_figs.py` | Figures 1–6 of the paper (`python make_figs.py figures`) |
+| `make_figs.py` | Figures 1–6 of the paper in colour, as vector PDF (`python make_figs.py figures`) |
 | `wmtc/` | WMTC part 1, class 0-2 speed trace (ECE/TRANS/WP.29/2022/108, Annex 4, Appendix 12) and its parser |
 
 Each script writes a `.json` (or `.npz`) result file of the same name; these results and the run logs are included. Some long runs are split into parts (`_0` to `_3`) and merged.
