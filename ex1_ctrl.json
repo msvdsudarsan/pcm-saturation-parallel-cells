@@ -1,0 +1,113 @@
+{
+ "day_aged_interior_40C": {
+  "first": 3,
+  "ref": 4,
+  "ref_unsaturated": true,
+  "aged": 2,
+  "t_sat": [
+   Infinity,
+   Infinity,
+   10962.0,
+   Infinity
+  ],
+  "t_end": 12203.0,
+  "n_after": 354,
+  "drho_before_mean": 0.005846354254765087,
+  "drho_after_mean": 0.02681600876919163,
+  "drho_after_max": 0.04589757909058845,
+  "n_before": 641,
+  "share_after": 1.0270647346806774,
+  "share_after_ctrl": 1.0001381754636647,
+  "share_before": 1.0060027690072915,
+  "share_before_ctrl": 1.0001144436184715,
+  "aged_fresh_ratio_after": 0.7121961853803801,
+  "aged_fresh_ratio_after_ctrl": 0.714115205000914,
+  "ctrl_fl_max": [
+   0.16731360030522874,
+   0.13419251040109292,
+   0.1705270579190186,
+   0.16810722668346612
+  ],
+  "ctrl_peakT": [
+   41.89026890578586,
+   41.409002745342015,
+   41.902939617261545,
+   41.89340052789932
+  ],
+  "Erel_ctrl": -4.745202697329318e-14
+ },
+ "day_aged_edge_40C": {
+  "first": 3,
+  "ref": 4,
+  "ref_unsaturated": false,
+  "aged": 1,
+  "t_sat": [
+   Infinity,
+   10965.0,
+   10609.0,
+   12193.0
+  ],
+  "t_end": 12203.0,
+  "n_after": 455,
+  "drho_before_mean": 0.006891502563587017,
+  "drho_after_mean": 0.03268490597501765,
+  "drho_after_max": 0.05509288625725528,
+  "n_before": 635,
+  "share_after": 1.0329527122605417,
+  "share_after_ctrl": 1.0001855291751929,
+  "share_before": 1.0070629567923017,
+  "share_before_ctrl": 1.000142030789326,
+  "aged_fresh_ratio_after": 0.6930099040821484,
+  "aged_fresh_ratio_after_ctrl": 0.7086993692035054,
+  "ctrl_fl_max": [
+   0.13088455326060452,
+   0.1704918211713768,
+   0.17128538915417418,
+   0.16808564657397349
+  ],
+  "ctrl_peakT": [
+   41.394171342306585,
+   41.89998490063979,
+   41.903116224697044,
+   41.890499218446934
+  ],
+  "Erel_ctrl": 1.586270753790625e-14
+ },
+ "day_aged_interior_40C_filler": {
+  "first": 3,
+  "ref": 4,
+  "ref_unsaturated": false,
+  "aged": 2,
+  "t_sat": [
+   Infinity,
+   Infinity,
+   12165.0,
+   12202.0
+  ],
+  "t_end": 12203.0,
+  "n_after": 13,
+  "drho_before_mean": 0.0006280580704800308,
+  "drho_after_mean": 0.0006659433211647039,
+  "drho_after_max": 0.000691941468570545,
+  "n_before": 662,
+  "share_after": 1.0005024305740542,
+  "share_after_ctrl": 0.9998359069067799,
+  "share_before": 1.000463748155567,
+  "share_before_ctrl": 0.9998302634341093,
+  "aged_fresh_ratio_after": 0.7146565098907482,
+  "aged_fresh_ratio_after_ctrl": 0.7165136870954715,
+  "ctrl_fl_max": [
+   0.159806838211952,
+   0.15133621969179917,
+   0.16328816511778943,
+   0.16596870260157237
+  ],
+  "ctrl_peakT": [
+   41.862241896981246,
+   41.47812537804491,
+   41.87608039151572,
+   41.88694151941255
+  ],
+  "Erel_ctrl": 1.1163579066166717e-14
+ }
+}
