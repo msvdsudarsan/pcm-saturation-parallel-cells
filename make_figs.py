@@ -1,4 +1,4 @@
-"""Journal figures (PDF) made only from the result files and ts_ex1.npz. Output folder given as argv[1]."""
+"""Figures of the paper (PDF) made only from the result files and ts_ex1.npz. Output folder given as argv[1]."""
 import json, sys, os, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle, FancyArrowPatch
 from transition import pick_ref

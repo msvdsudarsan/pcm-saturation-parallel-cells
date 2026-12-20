@@ -3,8 +3,7 @@
 This repository holds the Python code, input data, run logs and numerical results behind the paper
 
 > S. V. D. S. Madhyannapu, K. Subbarao, G. Arunagiri, N. V. R. Krishna Devaganugula, M. Pushpalatha, K. Gouthami,
-> *PCM-jacket saturation order and current redistribution in parallel lithium-ion cells: effects of aged-cell placement and intercell thermal coupling*,
-> prepared for submission to International Communications in Heat and Mass Transfer (2026).
+> *PCM-jacket saturation order and current redistribution in parallel lithium-ion cells: effects of aged-cell placement and intercell thermal coupling* (2026).
 
 Every table value and every figure in the paper can be regenerated from the scripts here.
 
