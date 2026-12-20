@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "PCM-jacket saturation order and current redistribution in parallel lithium-ion cells: code and data"
+version: 1.0.0
+doi: 10.5281/zenodo.25444036
+date-released: 2026-12-20
+license: MIT
+repository-code: "https://github.com/msvdsudarsan/pcm-saturation-parallel-cells"
+authors:
+  - family-names: Madhyannapu
+    given-names: Sri Venkata Durga Sudarsan
+    orcid: "https://orcid.org/0009-0001-2126-6428"
+  - family-names: Subbarao
+    given-names: Kankipati
+    orcid: "https://orcid.org/0009-0000-3953-2950"
+  - family-names: Arunagiri
+    given-names: G.
+    orcid: "https://orcid.org/0009-0002-3657-8819"
+  - family-names: Devaganugula
+    given-names: N. V. R. Krishna
+    orcid: "https://orcid.org/0009-0000-2968-327X"
+  - family-names: Pushpalatha
+    given-names: Munjam
+    orcid: "https://orcid.org/0009-0008-3446-6497"
+  - family-names: Gouthami
+    given-names: Kaleri
+    orcid: "https://orcid.org/0009-0008-6110-5873"
